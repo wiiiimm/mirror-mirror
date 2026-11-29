@@ -48,8 +48,15 @@
 
         let stream;
         try {
+          // Aim above typical webcam modes so the browser favors larger native frames.
+          const preferredDimension = 8192;
           stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "user" },
+            video: {
+              facingMode: "user",
+              width: { ideal: preferredDimension },
+              height: { ideal: preferredDimension },
+              resizeMode: { ideal: "none" }
+            },
             audio: false
           });
           video.srcObject = stream;
